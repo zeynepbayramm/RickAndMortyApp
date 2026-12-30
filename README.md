@@ -271,7 +271,7 @@ API üzerinden karakterlerin aşağıdaki bilgileri alınarak uygulama içerisin
 1. Repository'yi klonlayın:
 
 ```bash
-git clone https://github.com/Zeynep-Bayram/RickAndMortyApp.git
+git clone https://github.com/zeynepbayramm/RickAndMortyApp.git
 ```
 
 2. Firebase konsolunda `com.example.rickandmortyapp` paket adıyla bir Android uygulaması oluşturun. Authentication bölümünde e-posta ve Google girişini, ayrıca Firestore'u etkinleştirin. İndirdiğiniz `google-services.json` dosyasını `app/` klasörüne koyun.
