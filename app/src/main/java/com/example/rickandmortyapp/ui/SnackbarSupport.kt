@@ -53,7 +53,6 @@ fun createShowSnackbar(
             )
         }
         delay(NoticeDurationMs)
-        hostState.currentSnackbarData?.dismiss()
         shown.cancel()
     }
 }
