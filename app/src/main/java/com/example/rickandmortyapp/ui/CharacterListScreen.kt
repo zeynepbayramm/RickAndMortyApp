@@ -79,7 +79,6 @@ fun CharacterListScreen(
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val favoriteError by viewModel.favoriteError.collectAsState()
     val searchText by viewModel.searchText.collectAsState()
-    val listState = rememberLazyListState()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
@@ -207,6 +206,8 @@ fun CharacterListScreen(
             }
 
             is CharacterUiState.Success -> Column {
+                val listState = rememberLazyListState()
+
                 LaunchedEffect(listState) {
                     snapshotFlow {
                         listState.isScrollInProgress
