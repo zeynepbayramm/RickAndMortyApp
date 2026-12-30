@@ -21,7 +21,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,13 +42,13 @@ import com.example.rickandmortyapp.ui.rememberAppSnackbarState
 import com.example.rickandmortyapp.ui.theme.RickAndMortyAppTheme
 import com.example.rickandmortyapp.viewmodel.CharacterViewModel
 
-private sealed class AppScreen {
-    data object Login : AppScreen()
-    data object Home : AppScreen()
-    data object Characters : AppScreen()
-    data object Favorites : AppScreen()
-    data object Profile : AppScreen()
-    data object EditProfile : AppScreen()
+private enum class AppScreen {
+    Login,
+    Home,
+    Characters,
+    Favorites,
+    Profile,
+    EditProfile
 }
 
 class MainActivity : ComponentActivity() {
@@ -71,7 +71,7 @@ class MainActivity : ComponentActivity() {
             }
 
             RickAndMortyAppTheme {
-                var selectedScreen by remember {
+                var selectedScreen by rememberSaveable {
                     mutableStateOf(
                         if (AuthRepository.isSignedIn) AppScreen.Home else AppScreen.Login
                     )
