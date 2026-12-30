@@ -1,299 +1,124 @@
 # Rick and Morty App
 
-**Jetpack Compose** ve **Kotlin** ile geliştirilmiş, Rick and Morty API üzerinden karakter verilerini listeleyen, arayan ve interaktif 3D flip kart animasyonuyla karakter detaylarını gösteren bir Android uygulamasıdır.
+![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-DD2C00?logo=firebase&logoColor=white)
+![Min SDK](https://img.shields.io/badge/minSdk-24-35D66F)
 
-Uygulama; REST API üzerinden asenkron veri çekme, MVVM mimarisi, state-driven UI tasarımı ve Jetpack Compose animasyonları gibi modern Android geliştirme pratiklerini bir araya getirir.
+Rick and Morty evrenindeki karakterleri keşfetmek için geliştirilmiş, Kotlin ve Jetpack Compose ile yazılmış bir Android uygulaması. Her karakter, dokununca arkasını dönen bir "Portal License" kartında gösterilir. Kullanıcılar hesap açıp favorilerini ve profillerini saklayabilir.
 
-<p align="center">
-  <a href="#özellikler">Özellikler</a> •
-  <a href="#ekran-görüntüleri">Ekran Görüntüleri</a> •
-  <a href="#kullanılan-teknolojiler">Teknolojiler</a> •
-  <a href="#mimari">Mimari</a> •
-  <a href="#öne-çıkan-teknik-konular">Teknik Konular</a> •
-  <a href="#proje-yapısı">Proje Yapısı</a> •
-  <a href="#api">API</a> •
-  <a href="#projeyi-çalıştırma">Çalıştırma</a>
-</p>
-
----
+[Özellikler](#özellikler) · [Teknolojiler](#teknolojiler) · [Mimari](#mimari) · [Teknik ayrıntılar](#teknik-ayrıntılar) · [Testler](#testler) · [Kurulum](#kurulum)
 
 ## Özellikler
 
-- **Karakter Listeleme** — Rick and Morty API üzerinden karakter verilerinin çekilip listelenmesi.
-- **Karakter Arama** — Girilen isme göre API üzerinden karakter araması yapılabilmesi.
-- **3D Flip Kart Animasyonu** — Karakter kartına dokunulduğunda kartın 180° dönerek arka yüzündeki detayları göstermesi.
-- **Detaylı Karakter Bilgisi** — Karakterin durumu, türü, cinsiyeti, kökeni ve mevcut konumu gibi bilgilerin görüntülenmesi.
-- **State Yönetimi** — Loading, Success ve Error durumlarının ayrı ayrı ve tutarlı biçimde yönetilmesi.
-- **Hata Yönetimi ve Tekrar Deneme** — Ağ veya API hatalarında kullanıcıya hata mesajı ve tekrar deneme seçeneği sunulması.
-- **Uzaktan Görsel Yükleme** — Karakter görsellerinin Coil kullanılarak API üzerinden yüklenmesi.
+**Karakterler**
+- Liste aşağı kaydırıldıkça sonraki sayfa kendiliğinden yüklenir.
+- Arama doğrudan API üzerinden yapılır ve yazma bitince başlar.
+- Karta dokununca 3D animasyonla arka yüzü açılır; tür, köken ve konum bilgileri görünür.
+- Yükleme, boş sonuç ve hata durumlarının ayrı ekranları vardır. Hatada tekrar denenebilir.
 
----
+**Hesap ve profil**
+- E-posta ve şifreyle ya da Google hesabıyla giriş yapılır.
+- Kayıt sırasında şifre kuralları yazdıkça işaretlenir.
+- Kullanıcı adı ve karakter avatarı seçilebilir.
 
-## Ekran Görüntüleri
+**Favoriler**
+- Favoriler hesaba kaydedilir ve değişiklikler ekrana anında yansır.
+- Kalp simgesi beklemeden değişir, kayıt başarısız olursa eski hâline döner.
 
-### Ana Ekran
+## Teknolojiler
 
-Uygulamanın açılış ekranında karakterler API üzerinden alınarak listelenir.
-
-<p align="center">
-  <img src="screenshots/homepage.png" width="300">
-</p>
-
-### Karakter Arama
-
-Arama alanına karakter adı girilerek API üzerinden arama yapılabilir.
-
-<p align="center">
-  <img src="screenshots/search.png" width="300">
-</p>
-
-### Arama Sonuçları
-
-Girilen arama sorgusuna karşılık gelen karakterler listelenir.
-
-<p align="center">
-  <img src="screenshots/searchresult.png" width="300">
-</p>
-
-### Kart Detayı
-
-Karakter kartına dokunulduğunda 3D flip animasyonu ile kartın arka yüzü görüntülenir. Arka yüzde karakterin detay bilgileri yer alır.
-
-<p align="center">
-  <img src="screenshots/details.png" width="300">
-</p>
-
----
-
-## Kullanılan Teknolojiler
-
-| Katman | Teknoloji | Açıklama |
-|---|---|---|
-| Dil | **Kotlin** | Android uygulama geliştirme dili |
-| UI | **Jetpack Compose** | Deklaratif ve modern Android UI toolkit |
-| UI Bileşenleri | **Material 3** | Modern Android tasarım bileşenleri |
-| Asenkronluk | **Kotlin Coroutines** | Asenkron ve non-blocking işlemler |
-| Ağ Katmanı | **Retrofit** | REST API iletişimi için type-safe HTTP istemcisi |
-| Serileştirme | **Gson** | JSON verilerinin Kotlin modellerine dönüştürülmesi |
-| Görsel Yükleme | **Coil** | Uzaktan görsellerin Compose içerisinde yüklenmesi |
-| State Yönetimi | **ViewModel** | UI state ve veri akışının yönetilmesi |
-| Mimari | **MVVM** | Model-View-ViewModel mimari yaklaşımı |
-
----
+| Alan | Kullanılan |
+|---|---|
+| Dil | Kotlin |
+| Arayüz | Jetpack Compose, Material 3 |
+| Mimari | MVVM, ViewModel, StateFlow |
+| Asenkron işlemler | Kotlin Coroutines, Flow |
+| Ağ | Retrofit, OkHttp, Gson |
+| Görseller | Coil 3 |
+| Kimlik doğrulama | Firebase Authentication, Credential Manager |
+| Veri saklama | Cloud Firestore |
+| Hata takibi | Firebase Crashlytics |
+| Test | JUnit 4, kotlinx-coroutines-test |
 
 ## Mimari
 
-Proje **MVVM (Model-View-ViewModel)** mimari desenini takip eder.
+Uygulama MVVM yapısını izler. Ekranlar yalnızca ViewModel'in sunduğu durumu gösterir; ağ ve Firebase işlemleri kendi sınıflarında kalır.
 
-Bu yapı sayesinde API iletişimi, veri modelleri, UI state yönetimi ve kullanıcı arayüzü sorumlulukları birbirinden ayrılmıştır.
-
-### Veri Akışı
-
-```text
-Rick and Morty API
-        ↓
-     Retrofit
-        ↓
-   CharacterApi
-        ↓
- CharacterViewModel
-        ↓
- CharacterUiState
-        ↓
- CharacterListScreen
-   (Jetpack Compose)
+```mermaid
+flowchart LR
+    UI["Compose ekranları"] -->|kullanıcı işlemleri| VM["ViewModel"]
+    VM -->|UI durumu| UI
+    VM --> API["CharacterApi<br/>(Retrofit)"]
+    VM --> REPO["Repository sınıfları"]
+    UI -->|giriş ve kayıt| AUTH["AuthRepository"]
+    REPO --> AUTH
+    API --> RM["Rick and Morty API"]
+    AUTH --> FA["Firebase Auth"]
+    REPO --> FS["Cloud Firestore"]
 ```
-
-### Katmanlar
-
-#### Model
-
-API'den gelen verileri temsil eden veri sınıflarını ve API servis tanımını içerir.
-
-- `Character` — Tekil karakter modeli
-- `CharacterResponse` — API'den dönen response modeli
-- `CharacterApi` — Retrofit servis arayüzü
-
-#### ViewModel
-
-`CharacterViewModel`, API'den veri çekme işlemlerini Kotlin Coroutines üzerinden asenkron olarak yürütür.
-
-API'den gelen sonuçlar `CharacterUiState` üzerinden UI katmanına aktarılır.
-
-Ayrıca karakter arama sorgularının yönetimi de ViewModel içerisinde gerçekleştirilir.
-
-#### View
-
-Jetpack Compose ile oluşturulan `CharacterListScreen`, ViewModel tarafından sağlanan state'i gözlemler ve mevcut state'e göre arayüzü oluşturur.
-
-- Loading durumunda `CircularProgressIndicator` gösterilir.
-- Success durumunda karakterler `LazyColumn` içerisinde listelenir.
-- Error durumunda hata mesajı ve tekrar deneme seçeneği gösterilir.
-
-Kart etkileşimleri ve 3D flip animasyonu da UI katmanında yönetilir.
-
----
-
-## UI State Yönetimi
-
-Uygulamada UI'ın mevcut duruma göre şekillenmesini sağlayan state-driven bir yaklaşım kullanılmıştır.
-
-```text
-        Loading
-           ↓
-    ┌──────┴──────┐
-    ↓             ↓
- Success         Error
-                  ↓
-             Tekrar Dene
-```
-
----
-
-## Karakter Arama
-
-Karakter araması, istemci tarafında mevcut listeyi filtrelemek yerine doğrudan Rick and Morty API üzerinden gerçekleştirilir.
-
-Kullanıcının girdiği arama değeri Retrofit içerisindeki `@Query("name")` parametresi aracılığıyla API isteğine eklenir.
-
-API'den dönen sonuç ViewModel tarafından işlenerek `CharacterUiState` üzerinden ekrana aktarılır.
-
----
-
-## 3D Kart Animasyonu
-
-Karakter kartına dokunulduğunda kart 180° döndürülerek arka yüzündeki detay bilgileri gösterilir.
-
-```text
-0° ─────────────────────→ 180°
-
-Ön Yüz                    Arka Yüz
-Görsel + İsim             Karakter Detayları
-```
-
-Animasyon Jetpack Compose içerisinde aşağıdaki yapılar kullanılarak oluşturulmuştur:
-
-- `animateFloatAsState`
-- `graphicsLayer`
-- `rotationY`
-- `cameraDistance`
-
-Kartın arka yüzünde aşağıdaki bilgiler gösterilir:
-
-- Status
-- Species
-- Gender
-- Type
-- Origin
-- Location
-
----
-
-## Öne Çıkan Teknik Konular
-
-Bu projede özellikle aşağıdaki Android geliştirme konuları üzerinde çalışılmıştır:
-
-- REST API entegrasyonu ve veri alışverişi
-- Retrofit ile HTTP istekleri
-- Gson ile JSON veri dönüşümü
-- Kotlin Coroutines ile asenkron işlemler
-- MVVM mimarisi
-- ViewModel ile state yönetimi
-- State-driven UI tasarımı
-- Jetpack Compose ve recomposition
-- `remember` / `rememberSaveable` ile state saklama
-- `LaunchedEffect` ile side-effect yönetimi
-- `LazyColumn` ile listeleme
-- Coil ile uzaktan görsel yükleme
-- Jetpack Compose animasyonları
-- `graphicsLayer` ile 3D dönüşümler
-- Loading / Success / Error state yönetimi
-- API üzerinden karakter arama
-
----
-
-## Proje Yapısı
 
 ```text
 com.example.rickandmortyapp
-│
-├── api
-│   ├── CharacterApi.kt
-│   └── RetrofitInstance.kt
-│
-├── model
-│   ├── Character.kt
-│   └── CharacterResponse.kt
-│
-├── ui
-│   ├── CharacterListScreen.kt
-│   └── theme
-│       ├── Color.kt
-│       ├── Theme.kt
-│       └── Type.kt
-│
-├── viewmodel
-│   └── CharacterViewModel.kt
-│
+├── api          Retrofit arayüzü ve OkHttp istemcisi
+├── auth         Giriş, kayıt ve şifre kuralları
+├── favorites    Favorilerin Firestore'da saklanması
+├── model        API ve favori modelleri
+├── profile      Profil bilgileri ve avatar listesi
+├── ui           Compose ekranları ve tema
+├── viewmodel    CharacterViewModel, ProfileViewModel
 └── MainActivity.kt
 ```
 
----
+## Teknik ayrıntılar
 
-## API
+**Arama.** Kullanıcı yazarken her harf için istek gönderilmez. `debounce` ile 500 ms beklenir, yeni bir harf girildiğinde süren istek iptal edilir. Böylece geç gelen eski bir cevap yeni sonuçların üzerine yazılamaz.
 
-Uygulamada karakter verilerini almak için **Rick and Morty API** kullanılmaktadır.
+**Sayfalama.** Listenin sonuna yaklaşınca sıradaki sayfa istenir. Sayfa yüklenemezse mevcut liste ekranda kalır ve yalnızca o sayfa yeniden denenir.
 
-API üzerinden karakterlerin aşağıdaki bilgileri alınarak uygulama içerisinde gösterilir:
+**3D kart.** Dönüş `graphicsLayer` içindeki `rotationY` ve `cameraDistance` ile yapılır. Kart 90 dereceye geldiğinde ön ve arka yüz değişir, bu sayede yazılar ters görünmez.
 
-- İsmi
-- Görseli
-- Durumu
-- Türü
-- Cinsiyeti
-- Kökeni
-- Konumu
+**Oturum durumu.** Firebase'in oturum dinleyicisi `callbackFlow` ile Flow'a çevrilir. Profil ve favoriler bu akışa bağlıdır; hesap değişince veriler de değişir.
 
----
+**Veri güvenliği.** Firestore kuralları her kullanıcıya yalnızca kendi profilini ve favorilerini açar. Kurallar [`firestore.rules`](firestore.rules) dosyasındadır.
 
-## Projeyi Çalıştırma
+## Testler
 
-### Gereksinimler
-
-- Android Studio
-- JDK 21
-- Bir Firebase projesi (giriş, favoriler ve profil için)
-- Android SDK
-- İnternet bağlantısı
-
-### Kurulum
-
-1. Repository'yi klonlayın:
+`CharacterViewModel` için 11 birim testi vardır. Testler sahte bir API ile çalışır, internet bağlantısı gerektirmez. Aramanın gecikmeli başlaması, eski isteklerin iptali, sayfalama ve hata sonrası yeniden deneme davranışlarını denetler.
 
 ```bash
-git clone https://github.com/zeynepbayramm/RickAndMortyApp.git
+./gradlew testDebugUnitTest
 ```
 
-2. Firebase konsolunda `com.example.rickandmortyapp` paket adıyla bir Android uygulaması oluşturun. Authentication bölümünde e-posta ve Google girişini, ayrıca Firestore'u etkinleştirin. İndirdiğiniz `google-services.json` dosyasını `app/` klasörüne koyun.
+## Kurulum
 
-3. Projeyi Android Studio ile açın.
+**Gerekenler:** Android Studio, JDK 21 ve ücretsiz bir Firebase projesi.
 
-4. Gradle senkronizasyonunun tamamlanmasını bekleyin.
+1. Projeyi indirin:
 
-5. Bir Android emülatörü veya fiziksel Android cihaz bağlayın.
+   ```bash
+   git clone https://github.com/zeynepbayramm/RickAndMortyApp.git
+   ```
 
-6. Uygulamayı çalıştırın.
+2. [Firebase konsolunda](https://console.firebase.google.com) `com.example.rickandmortyapp` paket adıyla bir Android uygulaması oluşturun. Google ile giriş için bilgisayarınızın SHA-1 kodunu da ekleyin. Kodu şu komutla görebilirsiniz:
 
-> Uygulamanın karakter verilerini API üzerinden alabilmesi için cihazın internet bağlantısının olması gerekir.
+   ```bash
+   ./gradlew signingReport
+   ```
 
----
+3. Authentication bölümünde **Email/Password** ve **Google** girişini etkinleştirin.
+4. Firestore veritabanı oluşturun ve `firestore.rules` içindeki kuralları yayımlayın.
+5. `google-services.json` dosyasını indirip `app/` klasörüne koyun.
+6. Projeyi Android Studio'da açıp çalıştırın.
 
-## Geliştirme Amacı
+`google-services.json` depoya eklenmemiştir. 2. ve 5. adımlar tamamlanmadan proje derlenmez.
 
-Bu proje, modern Android geliştirme yaklaşımını pratikte deneyimlemek amacıyla geliştirilmiştir.
+## Sırada ne var?
 
-Özellikle **Jetpack Compose, MVVM, Retrofit, Kotlin Coroutines, ViewModel, UI state yönetimi ve Compose animasyonları** üzerine odaklanılmıştır.
+- Hilt ile bağımlılık yönetimi
+- Room ile karakterleri çevrimdışı görüntüleme
+- GitHub Actions ile testleri her commit'te çalıştırma
 
-Proje geliştirilirken yalnızca çalışan bir arayüz oluşturmak yerine, veri akışının ve UI state'lerinin nasıl yönetildiği de ele alınmıştır.
+## Kaynak
 
----
+Karakter bilgileri ve görselleri [Rick and Morty API](https://rickandmortyapi.com) üzerinden alınır. Bu, öğrenme amacıyla geliştirilmiş, resmî olmayan bir hayran projesidir. Rick and Morty'nin tüm hakları sahiplerine aittir.
