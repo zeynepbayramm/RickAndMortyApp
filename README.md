@@ -261,7 +261,8 @@ API üzerinden karakterlerin aşağıdaki bilgileri alınarak uygulama içerisin
 ### Gereksinimler
 
 - Android Studio
-- JDK 11 veya üzeri
+- JDK 21
+- Bir Firebase projesi (giriş, favoriler ve profil için)
 - Android SDK
 - İnternet bağlantısı
 
@@ -273,13 +274,15 @@ API üzerinden karakterlerin aşağıdaki bilgileri alınarak uygulama içerisin
 git clone https://github.com/Zeynep-Bayram/RickAndMortyApp.git
 ```
 
-2. Projeyi Android Studio ile açın.
+2. Firebase konsolunda `com.example.rickandmortyapp` paket adıyla bir Android uygulaması oluşturun. Authentication bölümünde e-posta ve Google girişini, ayrıca Firestore'u etkinleştirin. İndirdiğiniz `google-services.json` dosyasını `app/` klasörüne koyun.
 
-3. Gradle senkronizasyonunun tamamlanmasını bekleyin.
+3. Projeyi Android Studio ile açın.
 
-4. Bir Android emülatörü veya fiziksel Android cihaz bağlayın.
+4. Gradle senkronizasyonunun tamamlanmasını bekleyin.
 
-5. Uygulamayı çalıştırın.
+5. Bir Android emülatörü veya fiziksel Android cihaz bağlayın.
+
+6. Uygulamayı çalıştırın.
 
 > Uygulamanın karakter verilerini API üzerinden alabilmesi için cihazın internet bağlantısının olması gerekir.
 
