@@ -7,7 +7,17 @@
 
 Rick and Morty evrenindeki karakterleri keşfetmek için geliştirilmiş, Kotlin ve Jetpack Compose ile yazılmış bir Android uygulaması. Her karakter, dokununca arkasını dönen bir "Portal License" kartında gösterilir. Kullanıcılar hesap açıp favorilerini ve profillerini saklayabilir.
 
-[Özellikler](#özellikler) · [Teknolojiler](#teknolojiler) · [Mimari](#mimari) · [Teknik ayrıntılar](#teknik-ayrıntılar) · [Testler](#testler) · [Kurulum](#kurulum)
+[Ekran görüntüleri](#ekran-görüntüleri) · [Özellikler](#özellikler) · [Teknolojiler](#teknolojiler) · [Mimari](#mimari) · [Teknik ayrıntılar](#teknik-ayrıntılar) · [Testler](#testler) · [Kurulum](#kurulum)
+
+## Ekran görüntüleri
+
+| Ana sayfa | Karakter listesi | Kartın arka yüzü |
+|:---:|:---:|:---:|
+| <img src="screenshots/home.png" width="230" alt="Ana sayfa"> | <img src="screenshots/characters.png" width="230" alt="Karakter listesi"> | <img src="screenshots/card-details.png" width="230" alt="Kartın arka yüzü"> |
+
+| Favoriler | Profil | Avatar seçimi |
+|:---:|:---:|:---:|
+| <img src="screenshots/favorites.png" width="230" alt="Favoriler"> | <img src="screenshots/profile.png" width="230" alt="Profil"> | <img src="screenshots/edit-profile.png" width="230" alt="Avatar seçimi"> |
 
 ## Özellikler
 
