@@ -195,7 +195,7 @@ class CharacterViewModel(
         observeSearch()
     }
 
-    fun toggleFavorite(character: Character) {
+    fun toggleFavorite(character: Character, onSuccess: (added: Boolean) -> Unit = {}) {
         viewModelScope.launch {
             val currentlyFavorite = character.id in _favoriteIds.value
             _favoriteError.value = null
@@ -211,7 +211,7 @@ class CharacterViewModel(
                 FavoritesRepository.addFavorite(character)
             }
 
-            result.onFailure { error ->
+            result.onSuccess { onSuccess(!currentlyFavorite) }.onFailure { error ->
                 _favoriteIds.value = if (currentlyFavorite) {
                     _favoriteIds.value + character.id
                 } else {
@@ -223,7 +223,7 @@ class CharacterViewModel(
         }
     }
 
-    fun removeFavorite(characterId: Int) {
+    fun removeFavorite(characterId: Int, onSuccess: () -> Unit = {}) {
         viewModelScope.launch {
             val previous = _favorites.value
             _favoriteError.value = null
@@ -231,6 +231,7 @@ class CharacterViewModel(
             _favoriteIds.value = _favoriteIds.value - characterId
 
             FavoritesRepository.removeFavorite(characterId)
+                .onSuccess { onSuccess() }
                 .onFailure { error ->
                     _favorites.value = previous
                     _favoriteIds.value = previous.map { it.characterId }.toSet()

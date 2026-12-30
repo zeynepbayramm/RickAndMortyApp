@@ -79,6 +79,10 @@ fun CharacterListScreen(
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val favoriteError by viewModel.favoriteError.collectAsState()
     val searchText by viewModel.searchText.collectAsState()
+    val showSnackbar = rememberShowSnackbar()
+    val showFavoriteNotice: (Boolean) -> Unit = { added ->
+        showSnackbar(if (added) "Added to favorites" else "Removed from favorites")
+    }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
@@ -329,7 +333,7 @@ fun CharacterListScreen(
 
                                         FavoriteHeartButton(
                                             isFavorite = isFavorite,
-                                            onClick = { viewModel.toggleFavorite(character) },
+                                            onClick = { viewModel.toggleFavorite(character, showFavoriteNotice) },
                                             modifier = Modifier.align(Alignment.TopEnd)
                                         )
                                     }
@@ -403,7 +407,7 @@ fun CharacterListScreen(
 
                                     FavoriteHeartButton(
                                         isFavorite = isFavorite,
-                                        onClick = { viewModel.toggleFavorite(character) },
+                                        onClick = { viewModel.toggleFavorite(character, showFavoriteNotice) },
                                         modifier = Modifier.align(Alignment.TopEnd)
                                     )
                                 }
@@ -445,14 +449,8 @@ private fun FavoriteHeartButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val showSnackbar = rememberShowSnackbar()
     IconButton(
-        onClick = {
-            onClick()
-            showSnackbar(
-                if (isFavorite) "Removed from favorites" else "Added to favorites"
-            )
-        },
+        onClick = onClick,
         modifier = modifier.padding(4.dp)
     ) {
         Icon(

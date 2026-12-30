@@ -120,8 +120,9 @@ fun FavoritesScreen(
                             favorite = favorite,
                             cardBackgroundColor = cardBackgroundColor,
                             onRemoveClick = {
-                                viewModel.removeFavorite(favorite.characterId)
-                                showSnackbar("Removed from favorites")
+                                viewModel.removeFavorite(favorite.characterId) {
+                                    showSnackbar("Removed from favorites")
+                                }
                             }
                         )
                     }
