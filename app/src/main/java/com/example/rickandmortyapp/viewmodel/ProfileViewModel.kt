@@ -46,6 +46,9 @@ class ProfileViewModel : ViewModel() {
                         }
                     )
                     _error.value = null
+                } else if (AuthRepository.currentUid == null) {
+                    pendingAvatarId = null
+                    _profile.value = UserProfile()
                 }
             }
             .launchIn(viewModelScope)
