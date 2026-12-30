@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
                     .components {
                         add(
                             OkHttpNetworkFetcherFactory(
-                                callFactory = { RetrofitInstance.unsafeOkHttpClient }
+                                callFactory = { RetrofitInstance.okHttpClient }
                             )
                         )
                     }
